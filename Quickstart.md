@@ -46,7 +46,7 @@ Deployment step and model file names may be changed.
 
 Create FaceRecognition instance. You must specify the model files directory path.
 Internal library of FaceRecognition can not handle the some non-alphanumeric character.
-Threfore, you should specify the encoding to have library understand path string.
+Therefore, you should specify the encoding to have library understand path string.
 
 ````cs
 FaceRecognition.InternalEncoding = System.Text.Encoding.GetEncoding("shift_jis");
@@ -83,7 +83,7 @@ You must dispose **FaceEncoding** objects after you are finished using.
 
 ````cs
 IEnumerable<FaceEncoding> encodingA = FaceRecognition.FaceEncodings(imageA, locationsA.First());
-IEnumerable<FaceEncoding> encodingB = FaceRecognition.FaceLocations(imageB, locationsB.First());
+IEnumerable<FaceEncoding> encodingB = FaceRecognition.FaceEncodings(imageB, locationsB.First());
 ````
 
 ## 5. Compare face
