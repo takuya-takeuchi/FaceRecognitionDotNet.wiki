@@ -17,6 +17,29 @@ You can choice the following packages.
 * [FaceRecognitionDotNet.CUDA100](https://www.nuget.org/packages/FaceRecognitionDotNet.CUDA100)
 * [FaceRecognitionDotNet.CUDA101](https://www.nuget.org/packages/FaceRecognitionDotNet.CUDA101)
 
+# Install dependencies
+
+## Windows
+
+* [ Microsoft Visual C++ Redistributable for Visual Studio 2015, 2017 and 2019](https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads)
+
+## Linux
+
+### RHEL/Fedora/CentOS
+```
+sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+sudo yum install libX11-devel openblas-devel
+```
+### Ubuntu/debian
+```
+sudo apt-get install libx11-6 libopenblas-dev
+```
+
+## OSX
+
+### Install X11
+* Please refer [About X11 for Mac](https://support.apple.com/en-us/HT201341)
+
 # Deploy model files
 
 Download the 4 model files from [face_recognition_models](https://github.com/ageitgey/face_recognition_models/tree/master/face_recognition_models/models)
