@@ -23,6 +23,21 @@ You can choice the following packages.
 
 * [ Microsoft Visual C++ Redistributable for Visual Studio 2015, 2017 and 2019](https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads)
 
+### for MKL
+
+Deploy the following libraries from Intel MKL 2019 Initial Release
+
+* libiomp5md.dll
+* mkl_core.dll
+* mkl_def.dll
+* mkl_intel_thread.dll
+
+### for CUDA
+
+Install cuDNN to CUDA directory.
+
+* cudnn64_7.dll
+
 ## Linux
 
 ### RHEL/Fedora/CentOS
