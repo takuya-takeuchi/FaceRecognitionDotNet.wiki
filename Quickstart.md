@@ -71,7 +71,7 @@ Then, you must rename model files like the following.
 * [GenderTraining](https://github.com/takuya-takeuchi/FaceRecognitionDotNet/tree/develop/examples/GenderTraining)
   * adience-gender-network.dat
 * [HelenTraining](https://github.com/takuya-takeuchi/FaceRecognitionDotNet/tree/develop/examples/HelenTraining)
-  * utkface-gender-network.dat
+  * helen-dataset.dat
 
 #### :warning: WARNING
 
