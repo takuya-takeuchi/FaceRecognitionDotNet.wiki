@@ -60,19 +60,6 @@ sudo apt-get install libx11-6 libopenblas-dev
 Download the 4 model files from [face_recognition_models](https://github.com/ageitgey/face_recognition_models/tree/master/face_recognition_models/models)
 Then, copy files to directory you want to deploy.
 
-### :bulb: NOTE
-
-You may want to get 194 face landmark points or age/gender of human face.
-Train the dataset and deploy model files you trained to the above same directory.
-Then, you must rename model files like the following.
-
-* [AgeTraining](https://github.com/takuya-takeuchi/FaceRecognitionDotNet/tree/develop/examples/AgeTraining)
-  * adience-age-network.dat
-* [GenderTraining](https://github.com/takuya-takeuchi/FaceRecognitionDotNet/tree/develop/examples/GenderTraining)
-  * adience-gender-network.dat
-* [HelenTraining](https://github.com/takuya-takeuchi/FaceRecognitionDotNet/tree/develop/examples/HelenTraining)
-  * helen-dataset.dat
-
 #### :warning: WARNING
 
 The above training program and functions are experimental.
@@ -133,6 +120,45 @@ If distance of compared faces is lower than **tolerance**, faces are same. Other
 const double tolerance = 0.6d;
 bool match = FaceRecognition.CompareFace(encodingA.First(), encodingB.First(), tolerance);
 ````
+
+## 6. Age/Gender estimation
+
+````cs
+using (var ageEstimator = new SimpleAgeEstimator(Path.Combine("models", "adience-age-network.dat")))
+using (var genderEstimator = new SimpleGenderEstimator(Path.Combine("models", "utkface-gender-network.dat")))
+{
+    fr.CustomAgeEstimator = ageEstimator;
+    fr.CustomGenderEstimator = genderEstimator;
+
+    var ageRange = ageEstimator.Groups.Select(range => $"({range.Start}, {range.End})").ToArray();
+    var age = ageRange[fr.PredictAge(image, box)];
+    var gender = fr.PredictGender(image, box);
+}
+````
+
+### :bulb: NOTE
+
+* [AgeTraining](https://github.com/takuya-takeuchi/FaceRecognitionDotNet/tree/develop/examples/AgeTraining)
+  * adience-age-network.dat
+* [GenderTraining](https://github.com/takuya-takeuchi/FaceRecognitionDotNet/tree/develop/examples/GenderTraining)
+  * adience-gender-network.dat
+
+## 7. Helen face landmark detection
+
+````cs
+using (var detector= new HelenFaceLandmarkDetector(Path.Combine("models", "helen-dataset.dat")))
+{
+    fr.CustomFaceLandmarkDetector= detector;
+
+    var locations = fr.FaceLocations(image);
+    var landmarks = fr.FaceLandmark(image, locations , model);
+}
+````
+
+### :bulb: NOTE
+
+* [HelenTraining](https://github.com/takuya-takeuchi/FaceRecognitionDotNet/tree/develop/examples/HelenTraining)
+  * helen-dataset.dat
 
 # Build and Run
 
