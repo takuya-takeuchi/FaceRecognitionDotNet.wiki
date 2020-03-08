@@ -138,9 +138,9 @@ using (var genderEstimator = new SimpleGenderEstimator(Path.Combine("models", "u
 
 ### :bulb: NOTE
 
-* [AgeTraining](https://github.com/takuya-takeuchi/FaceRecognitionDotNet/tree/develop/examples/AgeTraining)
+* [AgeTraining](https://github.com/takuya-takeuchi/FaceRecognitionDotNet/tree/master/tools/AgeTraining)
   * adience-age-network.dat
-* [GenderTraining](https://github.com/takuya-takeuchi/FaceRecognitionDotNet/tree/develop/examples/GenderTraining)
+* [GenderTraining](https://github.com/takuya-takeuchi/FaceRecognitionDotNet/tree/master/tools/GenderTraining)
   * adience-gender-network.dat
 
 ## 7. Helen face landmark detection
@@ -151,13 +151,13 @@ using (var detector= new HelenFaceLandmarkDetector(Path.Combine("models", "helen
     fr.CustomFaceLandmarkDetector= detector;
 
     var locations = fr.FaceLocations(image);
-    var landmarks = fr.FaceLandmark(image, locations , model);
+    var landmarks = fr.FaceLandmark(image, locations , PredictorModel.Custom);
 }
 ````
 
 ### :bulb: NOTE
 
-* [HelenTraining](https://github.com/takuya-takeuchi/FaceRecognitionDotNet/tree/develop/examples/HelenTraining)
+* [HelenTraining](https://github.com/takuya-takeuchi/FaceRecognitionDotNet/tree/master/tools/HelenTraining)
   * helen-dataset.dat
 
 # Build and Run
