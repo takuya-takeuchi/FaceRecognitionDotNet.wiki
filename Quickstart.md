@@ -150,7 +150,7 @@ using (var genderEstimator = new SimpleGenderEstimator(Path.Combine("models", "u
 ## 7. Helen face landmark detection
 
 ````cs
-using (var detector= new HelenFaceLandmarkDetector(Path.Combine("models", "helen-dataset.dat")))
+using (var detector = new HelenFaceLandmarkDetector(Path.Combine("models", "helen-dataset.dat")))
 {
     fr.CustomFaceLandmarkDetector= detector;
 
@@ -163,6 +163,27 @@ using (var detector= new HelenFaceLandmarkDetector(Path.Combine("models", "helen
 
 * [HelenTraining](https://github.com/takuya-takeuchi/FaceRecognitionDotNet/tree/master/tools/HelenTraining)
   * helen-dataset.dat
+
+## 8. Head Pose estimation
+
+````cs
+using (var estimator = new SimpleHeadPoseEstimator(Path.Combine("models", "300w-lp-roll-krls_0.001_0.1.dat"),
+                                                   Path.Combine("models", "300w-lp-pitch-krls_0.001_0.1.dat"),
+                                                   Path.Combine("models", "300w-lp-yaw-krls_0.001_0.1.dat")))
+{
+    fr.CustomHeadPoseEstimator= estimator;
+
+    var landmark = fr.FaceLandmark(image, null, PredictorModel.Large).First();
+    var headPose = fr.PredictHeadPose(landmark);
+}
+````
+
+### :bulb: NOTE
+
+* [HeadPoseTraining](https://github.com/takuya-takeuchi/FaceRecognitionDotNet/tree/master/tools/HeadPoseTraining)
+  * 300w-lp-roll-krls_0.001_0.1.dat
+  * 300w-lp-pitch-krls_0.001_0.1.dat
+  * 300w-lp-yaw-krls_0.001_0.1.dat
 
 # Build and Run
 
