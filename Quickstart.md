@@ -73,7 +73,7 @@ Deployment step and model file names may be changed.
 
 ## 1. Initialize
 
-Create FaceRecognition instance. You must specify the model files directory path.
+Create FaceRecognition instance. You must specify the model files directory path or model binary datum.
 Internal library of FaceRecognition can not handle the some non-alphanumeric character.
 Therefore, you should specify the encoding to have library understand path string.
 
@@ -82,6 +82,19 @@ FaceRecognition.InternalEncoding = System.Text.Encoding.GetEncoding("shift_jis")
 
 string directory = "C:\models"
 using (FaceRecognition fr = FaceRecognition.Create(directory))
+````
+
+or
+
+````cs
+var modelParameter = new ModelParameter
+{
+    PosePredictor68FaceLandmarksModel = File.ReadAllBytes("shape_predictor_68_face_landmarks.dat"),
+    PosePredictor5FaceLandmarksModel = File.ReadAllBytes("shape_predictor_5_face_landmarks.dat"),
+    FaceRecognitionModel = File.ReadAllBytes("dlib_face_recognition_resnet_model_v1.dat"),
+    FaceRecognitionModel = File.ReadAllBytes("mmod_human_face_detector.dat")
+}
+using (FaceRecognition fr = FaceRecognition.Create(modelParameter ))
 ````
 
 ## 2. Load Image
