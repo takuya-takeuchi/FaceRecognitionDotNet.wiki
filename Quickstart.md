@@ -92,7 +92,7 @@ var modelParameter = new ModelParameter
     PosePredictor68FaceLandmarksModel = File.ReadAllBytes("shape_predictor_68_face_landmarks.dat"),
     PosePredictor5FaceLandmarksModel = File.ReadAllBytes("shape_predictor_5_face_landmarks.dat"),
     FaceRecognitionModel = File.ReadAllBytes("dlib_face_recognition_resnet_model_v1.dat"),
-    FaceRecognitionModel = File.ReadAllBytes("mmod_human_face_detector.dat")
+    CnnFaceDetectorModel = File.ReadAllBytes("mmod_human_face_detector.dat")
 }
 using (FaceRecognition fr = FaceRecognition.Create(modelParameter ))
 ````
