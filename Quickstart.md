@@ -124,8 +124,8 @@ Compute human face encoding to compare faces.
 You must dispose **FaceEncoding** objects after you are finished using.
 
 ````cs
-IEnumerable<FaceEncoding> encodingA = FaceRecognition.FaceEncodings(imageA, locationsA.First());
-IEnumerable<FaceEncoding> encodingB = FaceRecognition.FaceEncodings(imageB, locationsB.First());
+IEnumerable<FaceEncoding> encodingA = FaceRecognition.FaceEncodings(imageA, locationsA);
+IEnumerable<FaceEncoding> encodingB = FaceRecognition.FaceEncodings(imageB, locationsB);
 ````
 
 ## 5. Compare face
