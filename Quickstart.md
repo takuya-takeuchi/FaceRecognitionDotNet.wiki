@@ -191,12 +191,21 @@ using (var estimator = new SimpleHeadPoseEstimator(Path.Combine("models", "300w-
 }
 ````
 
+## 9. Emotion estimation
+
+````cs
+using (var estimator = new SimpleEmotionEstimator(Path.Combine("models", "corrective-reannotation-of-fer-ck-kdef-emotion-network_test_best.dat")))
+{
+    fr.CustomEmotionEstimator= estimator;
+
+    var emotion = fr.PredictEmotion(image);
+}
+````
+
 ### :bulb: NOTE
 
-* [HeadPoseTraining](https://github.com/takuya-takeuchi/FaceRecognitionDotNet/tree/master/tools/HeadPoseTraining)
-  * 300w-lp-roll-krls_0.001_0.1.dat
-  * 300w-lp-pitch-krls_0.001_0.1.dat
-  * 300w-lp-yaw-krls_0.001_0.1.dat
+* [EmotionTrainingV2](https://github.com/takuya-takeuchi/FaceRecognitionDotNet/tree/master/tools/EmotionTrainingV2)
+  * corrective-reannotation-of-fer-ck-kdef-emotion-network_test_best.dat
 
 # Build and Run
 
