@@ -5,7 +5,7 @@ You can choice the following packages.
 
 ### Common Prerequisite
 
-* Support AVX CPU
+* CPU Supports AVX Instruction
   * Legacy CPU may not support it and program won't work
 
 ### CPU
