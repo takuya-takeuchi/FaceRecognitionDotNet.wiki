@@ -3,6 +3,11 @@
 Import FaceRecognitionDotNet into your .NET project.
 You can choice the following packages.
 
+### Common Prerequisite
+
+* Support AVX CPU
+  * Legacy CPU may not support it and program won't work
+
 ### CPU
 
 * [FaceRecognitionDotNet](https://www.nuget.org/packages/FaceRecognitionDotNet)
