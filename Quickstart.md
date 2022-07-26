@@ -56,7 +56,7 @@ sudo yum install libX11-devel openblas-devel
 ```
 ### Ubuntu/debian
 ```
-sudo apt-get install libx11-6 libopenblas-dev
+sudo apt-get install libx11-6 libopenblas-dev libgdiplus
 ```
 
 ## OSX
