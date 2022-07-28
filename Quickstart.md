@@ -69,10 +69,6 @@ sudo apt-get install libx11-6 libopenblas-dev libgdiplus
 brew install mono-libgdiplus
 ````
 
-* libgdiplus
-  * `sudo apt-get install libgdiplus`
-````
-
 # Deploy model files
 
 Download the 4 model files from [face_recognition_models](https://github.com/ageitgey/face_recognition_models/tree/master/face_recognition_models/models)
