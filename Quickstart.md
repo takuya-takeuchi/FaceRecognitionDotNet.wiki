@@ -52,7 +52,7 @@ Install cuDNN to CUDA directory.
 ### RHEL/Fedora/CentOS
 ```
 sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
-sudo yum install libX11-devel openblas-devel
+sudo yum install libX11-devel openblas-devel libgdiplus
 ```
 ### Ubuntu/debian
 ```
@@ -63,6 +63,15 @@ sudo apt-get install libx11-6 libopenblas-dev libgdiplus
 
 ### Install X11
 * Please refer [About X11 for Mac](https://support.apple.com/en-us/HT201341)
+
+### Install libgdiplus
+````
+brew install mono-libgdiplus
+````
+
+* libgdiplus
+  * `sudo apt-get install libgdiplus`
+````
 
 # Deploy model files
 
