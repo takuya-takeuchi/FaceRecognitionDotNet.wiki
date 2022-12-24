@@ -43,7 +43,24 @@ Deploy the following libraries from Intel MKL 2019 Initial Release
 
 ### for CUDA
 
-Install cuDNN to CUDA directory.
+Copy cuDNN library into your applcation directory.
+These library should be in %CUDA_PATH%\bin, e.g. `C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.0\bin`.
+
+#### Since CUDA 11
+
+* cublas64_11.dll
+* cublasLt64_11.dll
+* cudnn_adv_infer64_8.dll
+* cudnn_adv_train64_8.dll
+* cudnn_cnn_infer64_8.dll
+* cudnn_cnn_train64_8.dll
+* cudnn_ops_infer64_8.dll
+* cudnn_ops_train64_8.dll
+* cudnn64_8.dll
+* curand64_10.dll
+* cusolver64_11.dll
+
+#### Before CUDA 11
 
 * cudnn64_7.dll
 
